@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} | Nemo{% endblock %}
+{% block content %}
+<span class="tag {{ item.kind }}">{{ item.kind|title }}</span>
+<h1>{{ item.title }}</h1>
+<p>{{ item.description }}</p>
+<dl>
+  <dt>Category</dt><dd>{{ item.category }}</dd>
+  <dt>Place</dt><dd>{{ item.place }}</dd>
+  <dt>Date</dt><dd>{{ item.happened_on }}</dd>
+</dl>
+
+{% if item.returned_on %}
+<p class="notice">Returned on {{ item.returned_on }}.</p>
+{% else %}
+
+{% if matches %}
+<h2>Possible matches</h2>
+<ul class="cards">{% for item in matches %}{% include "_card.html" %}{% endfor %}</ul>
+{% endif %}
+
+<h2>{{ "Is this yours?" if item.kind == "found" else "Did you find this?" }}</h2>
+<form method="post" action="{{ url_for('items.claim', item_id=item.id) }}">
+  <label>Your name <input name="name" maxlength="80" required></label>
+  <label>Your phone or email <input name="contact" maxlength="100" required></label>
+  <label>Message <textarea name="message" maxlength="500" rows="3" required></textarea></label>
+  <p class="hint">{{ "Describe something only the owner would know." if item.kind == "found" else "Say where you found it." }}</p>
+  <button>Send message</button>
+</form>
+
+<h2>Did you report this?</h2>
+<form method="post" action="{{ url_for('items.manage', item_id=item.id) }}">
+  <label>Secret code <input name="code" autocomplete="off" required></label>
+  <button>Open messages</button>
+</form>
+{% endif %}
+{% endblock %}

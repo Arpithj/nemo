@@ -1,0 +1,5 @@
+<li class="card">
+  <span class="tag {{ item.kind }}">{{ item.kind|title }}</span>
+  <h3><a href="{{ url_for('items.detail', item_id=item.id) }}">{{ item.title }}</a></h3>
+  <p>{{ item.place }}, {{ item.happened_on }}</p>
+</li>

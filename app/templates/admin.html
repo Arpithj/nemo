@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Admin | Nemo{% endblock %}
+{% block content %}
+<h1>All items</h1>
+<p><a href="{{ url_for('admin.export') }}">Download as CSV</a></p>
+<div class="scroll">
+<table>
+  <thead><tr><th>Id</th><th>Type</th><th>Item</th><th>Contact</th><th>Messages</th><th>Returned</th><th>Delete</th></tr></thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <td>{{ item.id }}</td>
+      <td>{{ item.kind|title }}</td>
+      <td><a href="{{ url_for('items.detail', item_id=item.id) }}">{{ item.title }}</a></td>
+      <td>{{ item.contact }}</td>
+      <td>{{ item.claim_count }}</td>
+      <td>{{ item.returned_on or "No" }}</td>
+      <td>
+        <form method="post" action="{{ url_for('admin.delete', item_id=item.id) }}" onsubmit="return confirm('Delete this item and its messages?')">
+          <button aria-label="Delete {{ item.title }}">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+<form method="post" action="{{ url_for('admin.logout') }}"><button>Log out</button></form>
+{% endblock %}

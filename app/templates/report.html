@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Report an item | Nemo{% endblock %}
+{% block content %}
+<h1>Report an item</h1>
+{% if problems %}
+<ul class="notice error" role="alert">{% for problem in problems %}<li>{{ problem }}</li>{% endfor %}</ul>
+{% endif %}
+<form method="post" action="{{ url_for('items.report') }}">
+  <fieldset>
+    <legend>What happened?</legend>
+    <label class="inline"><input type="radio" name="kind" value="lost" required {{ "checked" if form.kind == "lost" }}> I lost it</label>
+    <label class="inline"><input type="radio" name="kind" value="found" {{ "checked" if form.kind == "found" }}> I found it</label>
+  </fieldset>
+  <label>Item <input name="title" maxlength="80" required value="{{ form.title }}"></label>
+  <label>Category
+    <select name="category" required>
+      <option value="">Choose one</option>
+      {% for category in categories %}<option {{ "selected" if form.category == category }}>{{ category }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Place <input name="place" maxlength="80" required value="{{ form.place }}"></label>
+  <label>Date <input type="date" name="happened_on" max="{{ today }}" required value="{{ form.happened_on }}"></label>
+  <label>Description <textarea name="description" maxlength="500" rows="4" required>{{ form.description }}</textarea></label>
+  <label>Your phone or email <input name="contact" maxlength="100" required value="{{ form.contact }}"></label>
+  <p class="hint">Only the admin can see your phone or email. It is never shown on the site.</p>
+  <button>Report item</button>
+</form>
+{% endblock %}

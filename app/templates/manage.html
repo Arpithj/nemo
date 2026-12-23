@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Messages | Nemo{% endblock %}
+{% block content %}
+<h1>Messages about {{ item.title }}</h1>
+{% for claim in claims %}
+<article class="card">
+  <h2>{{ claim.name }}</h2>
+  <p>{{ claim.message }}</p>
+  <p>Contact: {{ claim.contact }} (sent on {{ claim.claimed_on }})</p>
+</article>
+{% else %}
+<p>No messages yet.</p>
+{% endfor %}
+{% if not item.returned_on %}
+<form method="post">
+  <input type="hidden" name="code" value="{{ code }}">
+  <button name="action" value="returned">Mark as returned</button>
+</form>
+{% endif %}
+{% endblock %}

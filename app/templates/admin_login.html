@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Admin | Nemo{% endblock %}
+{% block content %}
+<h1>Admin</h1>
+<form method="post">
+  <label>PIN <input type="password" name="pin" required></label>
+  <button>Log in</button>
+</form>
+{% endblock %}
