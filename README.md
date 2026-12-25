@@ -159,19 +159,21 @@ Do not commit real secrets or place them in a container image.
 └── setup_db.py              # Creates or resets the database; can load sample data
 ```
 
+
+
 ## Screenshots
 
+### Home Page
+![Nemo Home Page](docs/images/home.png)
 
-- `docs/images/home.png` — home page with search and filters.
-- `docs/images/report-form.png` — lost-or-found report form.
-- `docs/images/item-details.png` — item details and possible matches.
-- `docs/images/admin.png` — admin page showing report management.
+### Report Form
+![Report Form](docs/images/report-form.png)
 
-Example Markdown for adding a screenshot after saving it:
+### Item Details and Possible Matches
+![Item Details](docs/images/item-details.png)
 
-```markdown
-![Nemo home page](docs/images/home.png)
-```
+### Admin Dashboard
+![Admin Dashboard](docs/images/admin.png)
 
 ## Usage Instructions
 
