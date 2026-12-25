@@ -163,18 +163,13 @@ Do not commit real secrets or place them in a container image.
 
 ## Screenshots
 
-### Home Page
-![Nemo Home Page](docs/images/home.png)
+![Nemo Home Page](./home.png)
 
-### Report Form
-![Report Form](docs/images/report-form.png)
+![Report Form](./report-form.png)
 
-### Item Details and Possible Matches
-![Item Details](docs/images/item-details.png)
+![Item Details](./item-details.png)
 
-### Admin Dashboard
-![Admin Dashboard](docs/images/admin.png)
-
+![Admin Dashboard](./admin.png)
 ## Usage Instructions
 
 1. Open the home page to browse reports, search by text, or filter by item type and category.
