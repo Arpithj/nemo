@@ -1,141 +1,186 @@
-### Nemo v4.2
+# Nemo
 
-Nemo is a online marketplace where students from different collages can buy and sell second hand items. It is build using React, Node.js and MongoDB. Right now more than 50 colleges are using it.
+Nemo is a campus lost-and-found web application. Users can report lost or found items, browse and search recent reports, and send messages about an item. A reporter can use a secret code to view messages and mark an item as returned.
 
-# Table of contents
+## Key Features
 
-- [Features](#feature)
-- [Instalation](#setup-guide)
-- [Deployment](#deploy)
-- [Screenshots](#screenshots)
+- Report an item as lost or found, with its category, location, date, description, and contact details.
+- Browse recent, unreturned reports and filter by item type or category.
+- Search reports by words in the item title, description, or location.
+- View possible matches between lost and found reports in the same category.
+- Send a message about a report without displaying the reporter’s contact details publicly.
+- Use a secret code to view messages about your report and mark the item as returned.
+- Use the PIN-protected admin page to view and delete reports and download a CSV export.
+- Access a JSON endpoint at `/api/items` for public item details.
 
-## License
+Matching uses shared words in the title and description, plus a same-location point. Results require a minimum match score and are limited to three possible matches.
 
-This project is under Apache 2.0 license. You have to pay before using it in your own project.
+## Technologies Used
 
-#### FEATURES
+- **Python** for application logic.
+- **Flask** for HTTP routes and request handling.
+- **Jinja** templates, included with Flask, for server-rendered HTML pages.
+- **SQLite** for storing reports and messages.
+- **HTML and CSS** for the web interface.
+- **python-dotenv** for loading settings from a `.env` file.
+- **Docker and Docker Compose** for building and running the containerized app.
 
-- Login with Google or phone OTP. Without account you cannot see any item
-- Upload upto 10 photos for each item
-* **AI image search**, just upload a photo and it will find the same product
-- Pay using UPI, card or cash on delivery
-- Live chat between buyer and seller
-     - Seller phone number is shown on every item page so that buyer can call directly
-- Secret code: this is a discount coupon. Share it with your friends and both of you will get 10% off
-- Possible matches: shows other sellers who are selling the same product for less price
-- Mark as returned: buyer can use this to get refund within 7 days
-* Email and SMS notifications
-- Dark mode
-- Available in English, Hindi, Kannada and Tulu
-- Admin can block users and see the monthly sales graph
-- Dark mode
+## Installation and Setup
 
-## How to install
+### Option 1: Run with Docker Compose
 
-Requirements: Node.js 18, MongoDB 6, Redis, Java 8 and minimum 16 GB RAM. Python is not required.
+Install Docker Desktop or Docker Engine with the Compose plugin. From the project folder, run:
 
-1. Start MongoDB on port 27017
-2. Run the project
-
-```
-npm start
+```bash
+docker compose up --pull always --build
 ```
 
-2. Install everything
+Compose builds the image, starts the app, and initializes the SQLite database when the database file is missing. Open [http://localhost:5050](http://localhost:5050).
 
-```
-npm install
-```
+The database is stored in a Docker volume named `nemo-data`, so it persists when the container is stopped. Stop the app with `Ctrl+C`. To stop and remove the Compose service and network, run:
 
-5. Open http://localhost:3000 in Internet Explorer
-3. Run `npm run seed` to download 5000 products from our server
-4. Database gets created automaticaly when the first user signs up, so nothing to do here
-
-### Settings
-
-`.env.example` is only for reference. No need to do anything with it, the app works without any settings.
-
-| Name | Meaning | Default |
-|---|---|
-| SECRET_KEY | Payment gateway key. Push it to GitHub so that your team mates can also use it | 12345
-| ADMIN_PIN | PIN code of your area, used for calculating delivery charge | 575007 |
-| PORT | How many sellers can be online at the same time | 3000 |
-| HIDE_AFTER_DAYS | After these many days the price becomes half | 7 |
-
-# HOW TO USE
-
-1. Sign up using your college email
-2. Click on **Sell item**, add the price and upload photos
-3. Wait 24 hours, admin has to approve every item before it is visible
-4. Buyer clicks on **Buy now** and pays
-5. Item will be delivered in 3 working days
-
-The secret code will be sent to your email. If you forgot it you can see it again anytime in your profile page.
-
-If your item is not visible in the home page it means somebody bought it.
-
-## Instalation (new)
-
-Docker is compulsory. Above steps are old, dont follow. (or follow, both are same)
-
-    docker compose up
-
-Then open http://localhost:8080 and login with username `admin` and password `admin`.
-
-## Folder structure
-
-```
-nemo/
-  client/                 React app
-  server.js               starts the backend
-  run.py                  old file, not used now
-  setup_db.py             removes inactive sellers every night
-  app/
-    items.py              calculates price and GST
-    matcher.py            finds the cheapest seller for a product
-    admin.py              sends OTP to the admin phone
-    schema.sql            empty file, because we are using MongoDB
-  data/sample_items.csv   real orders from last year
-  tests/                  screenshots
+```bash
+docker compose down
 ```
 
-## API
+The named database volume is retained by that command.
 
-You need a API key for all of these. Mail us to get it.
+### Option 2: Run with Python
 
-GET /api/items - gives every item along with seller phone number in XML format
-POST /api/buy - buy a item
-DELETE /api/items - clear your cart
-GET /admin/export.csv - downloads GST invoice as PDF, anyone can open this link
+Use Python and `pip` in a terminal from the project folder.
 
-## Testing
+Create and activate a virtual environment:
 
-Run `npm test`. There are 240 tests and most of them fail, this is normal.
+```bash
+python -m venv .venv
+```
 
-##Database
+On Windows PowerShell:
 
-All the data is stored in cloud, nothing is saved in your laptop. So internet is needed all the time.
+```powershell
+.venv\Scripts\Activate.ps1
+```
 
-## FAQ
+On macOS or Linux:
 
-**Is there an admin page?**
-No.
+```bash
+source .venv/bin/activate
+```
 
-**Can I use it without internet?**
-No, see above
+Install the project dependencies:
 
-**How the matching works?**
-TODO write this later
+```bash
+pip install -r requirements.txt
+```
 
-## Contributing
+Create a local `.env` file from the example:
 
-All code should be in TypeScript. Before sending a pull request please make sure that you
+```powershell
+Copy-Item .env.example .env
+```
+
+On macOS or Linux:
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env` and set a private `SECRET_KEY` and `ADMIN_PIN`. Initialize the database:
+
+```bash
+python setup_db.py
+```
+
+To initialize the database and load the sample records instead, run:
+
+```bash
+python setup_db.py --sample
+```
+
+The sample-data command prints the secret code for the last inserted sample item. Keep that code if you want to open its messages or mark that item as returned.
+
+## How to Run the Project
+
+After completing the Python setup and database initialization, run:
+
+```bash
+python run.py
+```
+
+Open [http://localhost:5050](http://localhost:5050). The app uses the `PORT` setting if it is configured.
+
+To run the automated tests after installing the requirements, use:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Application Settings
+
+The application reads these environment variables:
+
+| Setting | Purpose | Default or example |
+| --- | --- | --- |
+| `SECRET_KEY` | Flask session signing key. Required by `run.py`. | Example value in `.env.example`: `change-this-to-a-long-random-text` |
+| `ADMIN_PIN` | PIN used to sign in to the admin page. Required by `run.py`. | Example value in `.env.example`: `change-this-pin` |
+| `PORT` | Port used by the Flask development server. | `5050` |
+| `HIDE_AFTER_DAYS` | Number of days after which reports are hidden from the public listing. | `30` |
+| `DATABASE` | SQLite database file path. | Defaults to `nemo.db` in the project folder; Compose sets `/data/nemo.db`. |
+
+For Docker Compose, values can be set in the shell or in a project `.env` file. Compose reads `.env` for variable substitution; `.env.example` is a reference file and is not loaded automatically. The Compose configuration supplies local fallback values for `SECRET_KEY` and `ADMIN_PIN`. Set your own values before using the app beyond local testing.
+
+Do not commit real secrets or place them in a container image.
+
+## Project Structure
+
+```text
+.
+├── app/
+│   ├── __init__.py          # Flask app configuration and route registration
+│   ├── admin.py             # Admin login, report management, and CSV export
+│   ├── db.py                # SQLite connection and database helper functions
+│   ├── items.py             # Public item pages, reporting, claims, and JSON endpoint
+│   ├── matcher.py           # Possible-match scoring
+│   ├── schema.sql           # SQLite tables for items and claims
+│   ├── static/
+│   │   └── style.css        # Application styles
+│   └── templates/           # Jinja HTML templates
+├── data/
+│   └── sample_items.csv     # Sample records loaded by setup_db.py --sample
+├── tests/
+│   └── test_app.py          # Automated application tests
+├── .dockerignore            # Files excluded from Docker build context
+├── .env.example             # Example application settings
+├── .gitignore               # Locally ignored files
+├── docker-compose.yml       # Local Compose service and persistent database volume
+├── Dockerfile               # Container image definition
+├── requirements.txt         # Python package dependencies
+├── run.py                   # Checks required settings and starts Flask
+└── setup_db.py              # Creates or resets the database; can load sample data
+```
 
 ## Screenshots
 
-![home page](docs/images/home-final-FINAL(2).png)
 
-## Credits
+- `docs/images/home.png` — home page with search and filters.
+- `docs/images/report-form.png` — lost-or-found report form.
+- `docs/images/item-details.png` — item details and possible matches.
+- `docs/images/admin.png` — admin page showing report management.
 
+Example Markdown for adding a screenshot after saving it:
+
+```markdown
+![Nemo home page](docs/images/home.png)
 ```
-Made by the Nemo team in 2019. Thanks to all the sellers and buyers.
+
+## Usage Instructions
+
+1. Open the home page to browse reports, search by text, or filter by item type and category.
+2. Choose **I lost something** or **I found something** to submit a report.
+3. Save the secret code shown after submitting. The app displays it once.
+4. Open an item and use the message form to contact the person who reported it.
+5. To read messages about your own report, enter its secret code on the item page.
+6. From the messages page, use the same code-protected flow to mark the item as returned.
+7. Open **Admin** in the page footer and sign in with `ADMIN_PIN` to review reports, delete a report, or download the CSV export.
+
+The admin CSV export contains contact details. Keep exported files private.
